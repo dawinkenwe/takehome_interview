@@ -18,7 +18,7 @@ class FlightDataService:
         path = Path(path)
 
         if not path.exists():
-            raise FileNotFoundError(f"Flgith dataset not found: {path}")
+            raise FileNotFoundError(f"Flight dataset not found: {path}")
 
         with path.open("r", encoding="utf-8") as f:
             data = json.load(f)
