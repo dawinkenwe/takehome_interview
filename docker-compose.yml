@@ -5,6 +5,9 @@ services:
   backend:
     build:
       context: ./backend
+    volumes:
+      - ./backend:/app
+      - ./flights.json:/app/flights.json
     ports:
       - "8000:8000"
 

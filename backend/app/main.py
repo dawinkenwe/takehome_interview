@@ -1,8 +1,20 @@
+from contextlib import asynccontextmanager
+from pathlib import Path
+
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.api.routes import router
+from app.services.flight_data import FlightDataService
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    service = FlightDataService()
+    service.load(Path(__file__).parent.parent / "flights.json")
+
+    app.state.flight_data = service
+    yield
 
 
-@app.get("/")
-def root():
-    return {"message": "SkyPath backend is running"}
+app = FastAPI(lifespan=lifespan)
+
+app.include_router(router)
