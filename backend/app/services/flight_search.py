@@ -1,4 +1,5 @@
 from datetime import date
+from app.services.time_utils import calculate_duration_minutes
 
 from app.models.flight import Flight
 from app.models.itinerary import (
@@ -39,8 +40,19 @@ class FlightSearchService:
         flight: Flight,
     ) -> Itinerary:
 
-        duration = (
-            flight.arrivalTime - flight.departureTime
+        origin_airport = self.flight_data.get_airport(
+            flight.origin
+        )
+
+        destination_airport = self.flight_data.get_airport(
+            flight.destination
+        )
+
+        duration_minutes = calculate_duration_minutes(
+            flight.departureTime,
+            origin_airport.timezone,
+            flight.arrivalTime,
+            destination_airport.timezone,
         )
 
         segment = ItinerarySegment(
@@ -55,8 +67,6 @@ class FlightSearchService:
         return Itinerary(
             segments=[segment],
             layovers=[],
-            total_duration_minutes=int(
-                duration.total_seconds() / 60
-            ),
+            total_duration_minutes=duration_minutes,
             total_price=flight.price,
         )
