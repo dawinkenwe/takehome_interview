@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import SearchForm from "./components/SearchForm";
 import { searchFlights } from "./api/flights";
+import SearchResults from "./components/SearchResults";
 
 
 function App() {
@@ -78,13 +79,9 @@ function App() {
       }
 
 
-      {results.map(
-        (itinerary, index) => (
-          <div key={index}>
-            Found itinerary
-          </div>
-        )
-      )}
+    <SearchResults
+      itineraries={results}
+    />
 
     </div>
   );
