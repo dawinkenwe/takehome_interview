@@ -64,7 +64,7 @@ export default function SearchForm({
   return (
     <form onSubmit={handleSubmit}>
 
-      <div>
+      <div className="form-group">
         <label>
           Origin
         </label>
@@ -81,7 +81,7 @@ export default function SearchForm({
       </div>
 
 
-      <div>
+      <div className="form-group">
         <label>
           Destination
         </label>
@@ -98,7 +98,7 @@ export default function SearchForm({
       </div>
 
 
-      <div>
+      <div className="form-group">
         <label>
           Date
         </label>
@@ -120,7 +120,7 @@ export default function SearchForm({
       )}
 
 
-      <button type="submit">
+      <button type="submit" className="search-button">
         Search Flights
       </button>
 

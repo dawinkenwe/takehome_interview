@@ -5,14 +5,6 @@ export default function SearchResults({
   itineraries,
 }) {
 
-  if (itineraries.length === 0) {
-    return (
-      <p>
-        No flights found.
-      </p>
-    );
-  }
-
 
   return (
     <div>

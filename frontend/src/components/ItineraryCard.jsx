@@ -2,7 +2,7 @@ export default function ItineraryCard({
   itinerary,
 }) {
   return (
-    <div>
+    <div className="itinerary-card">
 
       <h3>
         Flight option
@@ -11,7 +11,7 @@ export default function ItineraryCard({
 
       {itinerary.segments.map(
         (segment, index) => (
-          <div key={index}>
+          <div key={index} className="segment">
 
             <p>
               <strong>
@@ -55,18 +55,19 @@ export default function ItineraryCard({
 
       <hr />
 
+      <div className="summary">
+        <p>
+            Total duration:{" "}
+            {itinerary.total_duration_minutes}
+            {" minutes"}
+        </p>
 
-      <p>
-        Total duration:{" "}
-        {itinerary.total_duration_minutes}
-        {" minutes"}
-      </p>
 
-
-      <p>
-        Total price: $
-        {itinerary.total_price.toFixed(2)}
-      </p>
+        <p>
+            Total price: $
+            {itinerary.total_price.toFixed(2)}
+        </p>
+      </div>
 
     </div>
   );

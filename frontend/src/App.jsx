@@ -10,78 +10,81 @@ function App() {
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
 
 
-  async function handleSearch(criteria) {
+async function handleSearch(criteria) {
 
-    setLoading(true);
-    setError("");
-    setResults([]);
+  setHasSearched(true);
 
+  setLoading(true);
+  setError("");
+  setResults([]);
 
-    try {
-      const response = await searchFlights(
-        criteria
-      );
+  try {
 
-      setResults(
-        response.itineraries
-      );
+    const response =
+      await searchFlights(criteria);
 
-    } catch (err) {
+    setResults(
+      response.itineraries
+    );
 
-      setError(
-        err.message
-      );
+  } catch (err) {
 
-    } finally {
+    setError(
+      err.message
+    );
 
-      setLoading(false);
+  } finally {
 
-    }
+    setLoading(false);
+
   }
+}
 
 
   return (
-    <div>
+    <div className="app">
+      <div className="container">
 
-      <h1>
-        SkyPath Flight Search
-      </h1>
-
-
-      <SearchForm
-        onSearch={handleSearch}
-      />
+        <h1>
+          SkyPath Flight Search
+        </h1>
 
 
-      {loading && (
-        <p>
-          Searching flights...
-        </p>
-      )}
+        <SearchForm
+          onSearch={handleSearch}
+        />
 
 
-      {error && (
-        <p>
-          {error}
-        </p>
-      )}
-
-
-      {!loading &&
-        !error &&
-        results.length === 0 && (
+        {loading && (
           <p>
-            No flights found.
+            Searching flights...
           </p>
-        )
-      }
+        )}
 
 
-    <SearchResults
-      itineraries={results}
-    />
+        {error && (
+          <p>
+            {error}
+          </p>
+        )}
+
+        {hasSearched &&
+          !loading &&
+          !error &&
+          results.length === 0 && (
+            <p>
+              No flights found.
+            </p>
+        )}
+
+
+      <SearchResults
+        itineraries={results}
+      />
+      </div>
 
     </div>
   );
