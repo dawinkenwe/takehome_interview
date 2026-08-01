@@ -1,0 +1,64 @@
+{
+  "airports": [
+    {
+      "code": "JFK",
+      "name": "John F Kennedy",
+      "city": "New York",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "code": "ORD",
+      "name": "Chicago",
+      "city": "Chicago",
+      "country": "US",
+      "timezone": "America/Chicago"
+    },
+    {
+      "code": "LAX",
+      "name": "Los Angeles",
+      "city": "Los Angeles",
+      "country": "US",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "code": "LHR",
+      "name": "London",
+      "city": "London",
+      "country": "UK",
+      "timezone": "Europe/London"
+    }
+  ],
+  "flights": [
+    {
+      "flightNumber": "SP101",
+      "airline": "SkyPath Airways",
+      "origin": "JFK",
+      "destination": "LAX",
+      "departureTime": "2024-03-15T08:00:00",
+      "arrivalTime": "2024-03-15T11:00:00",
+      "price": 300,
+      "aircraft": "A320"
+    },
+    {
+      "flightNumber": "SP102",
+      "airline": "SkyPath Airways",
+      "origin": "JFK",
+      "destination": "ORD",
+      "departureTime": "2024-03-15T09:00:00",
+      "arrivalTime": "2024-03-15T10:30:00",
+      "price": 150,
+      "aircraft": "A320"
+    },
+    {
+      "flightNumber": "SP103",
+      "airline": "SkyPath Airways",
+      "origin": "ORD",
+      "destination": "LAX",
+      "departureTime": "2024-03-15T12:00:00",
+      "arrivalTime": "2024-03-15T14:30:00",
+      "price": 150,
+      "aircraft": "A320"
+    }
+  ]
+}
