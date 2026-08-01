@@ -6,6 +6,47 @@ The application allows users to search for flight itineraries between airports, 
 
 ---
 
+## Start the application
+
+From the project root:
+
+```bash
+docker compose up --build
+```
+
+This starts:
+
+| Service     | URL                   |
+| ----------- | --------------------- |
+| Frontend    | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+
+---
+## Test the frontend
+
+With the services running, navigate to http://localhost:5173 in your browser
+
+## Test the backend API directly
+
+Example:
+
+```bash
+curl "http://localhost:8000/search?origin=JFK&destination=LAX&date=2024-03-15"
+```
+
+The API returns available itineraries:
+
+```json
+{
+  "origin": "JFK",
+  "destination": "LAX",
+  "date": "2024-03-15",
+  "itineraries": []
+}
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -48,45 +89,6 @@ You need:
 * Docker
 * Docker Compose
 
----
-
-## Start the application
-
-From the project root:
-
-```bash
-docker compose up --build
-```
-
-This starts:
-
-| Service     | URL                   |
-| ----------- | --------------------- |
-| Frontend    | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
-
----
-
-## Test the backend API directly
-
-Example:
-
-```bash
-curl "http://localhost:8000/search?origin=JFK&destination=LAX&date=2024-03-15"
-```
-
-The API returns available itineraries:
-
-```json
-{
-  "origin": "JFK",
-  "destination": "LAX",
-  "date": "2024-03-15",
-  "itineraries": []
-}
-```
-
----
 
 ## Running Tests
 
