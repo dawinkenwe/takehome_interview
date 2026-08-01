@@ -9,7 +9,7 @@ from app.models.flight import Flight
 class FlightDataService:
     def __init__(self):
         self.airports: dict[str, Airport] = {}
-        self.flights: list[Flight] = []
+        self.flights: dict[str, Flight] = {}
 
         self.flights_by_origin = defaultdict(list)
         self.flights_by_destination = defaultdict(list)
@@ -29,8 +29,8 @@ class FlightDataService:
 
         for flight_data in data.get("flights", []):
             flight = Flight(**flight_data)
+            self.flights[flight.flightNumber] = flight
 
-            self.flights.append(flight)
             self.flights_by_origin[flight.origin].append(flight)
             self.flights_by_destination[flight.destination].append(flight)
 

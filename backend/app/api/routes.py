@@ -32,3 +32,24 @@ def search_flights(
         date=str(date),
         itineraries=itineraries,
     )
+
+@router.get("/debug/routes")
+def debug_routes(request: Request):
+
+    service = FlightSearchService(
+        request.app.state.flight_data
+    )
+
+    routes = service.find_paths(
+        "JFK",
+        "LAX",
+        date(2024,3,15)
+    )
+
+    return [
+        [
+            f.flightNumber
+            for f in route
+        ]
+        for route in routes
+    ]
