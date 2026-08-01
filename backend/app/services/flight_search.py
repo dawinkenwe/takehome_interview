@@ -155,7 +155,13 @@ class FlightSearchService:
             travel_date,
         )
 
-        return [
+        itineraries = [
             self.build_itinerary(path)
             for path in paths
         ]
+
+        return sorted(
+            itineraries,
+            key=lambda itinerary: itinerary.total_duration_minutes
+        )
+
