@@ -52,6 +52,7 @@ class FlightSearchService:
         results = []
 
         queue = deque()
+        visited_airports = {flight.origin}
 
         for flight in self.flight_data.get_departing_flights(origin):
             if flight.departureTime.date() == travel_date:
@@ -68,7 +69,9 @@ class FlightSearchService:
 
                 for next_flight in self.flight_data.get_departing_flights(last_flight.destination):
                     next_airport = self.flight_data.get_airport(next_flight.destination)
-                    if is_valid_connection(last_flight, next_flight, last_airport, next_airport):
+                    visited_airports = {flight.origin for flight in path}
+                    visited_airports.add(last_flight.destination)
+                    if is_valid_connection(last_flight, next_flight, last_airport, next_airport) and next_flight.destination not in visited_airports:
                         queue.append(path + [next_flight])
 
         return results
