@@ -1,11 +1,14 @@
 from datetime import date
-from app.services.time_utils import calculate_duration_minutes
 from collections import deque
 
 from app.models.flight import Flight
 from app.models.itinerary import (
     Itinerary,
     ItinerarySegment,
+)
+from app.services.time_utils import (
+    calculate_duration_minutes,
+    calculate_layover_minutes,
 )
 from app.services.flight_data import FlightDataService
 
@@ -70,38 +73,89 @@ class FlightSearchService:
 
         return results
 
-    def _flight_to_itinerary(
+    def build_itinerary(
         self,
-        flight: Flight,
+        flights,
     ) -> Itinerary:
 
-        origin_airport = self.flight_data.get_airport(
-            flight.origin
+        segments = [
+            ItinerarySegment(
+                flight_number=flight.flightNumber,
+                airline=flight.airline,
+                origin=flight.origin,
+                destination=flight.destination,
+                departure_time=flight.departureTime.isoformat(),
+                arrival_time=flight.arrivalTime.isoformat(),
+            )
+            for flight in flights
+        ]
+
+
+        layovers = []
+
+        for previous, current in zip(
+            flights,
+            flights[1:],
+        ):
+            layovers.append(
+                calculate_layover_minutes(
+                    previous.arrivalTime,
+                    current.departureTime,
+                )
+            )
+
+
+        first = flights[0]
+        last = flights[-1]
+
+
+        origin_airport = (
+            self.flight_data.get_airport(
+                first.origin
+            )
         )
 
-        destination_airport = self.flight_data.get_airport(
-            flight.destination
+        destination_airport = (
+            self.flight_data.get_airport(
+                last.destination
+            )
         )
 
-        duration_minutes = calculate_duration_minutes(
-            flight.departureTime,
-            origin_airport.timezone,
-            flight.arrivalTime,
-            destination_airport.timezone,
+
+        total_duration = (
+            calculate_duration_minutes(
+                first.departureTime,
+                origin_airport.timezone,
+                last.arrivalTime,
+                destination_airport.timezone,
+            )
         )
 
-        segment = ItinerarySegment(
-            flight_number=flight.flightNumber,
-            airline=flight.airline,
-            origin=flight.origin,
-            destination=flight.destination,
-            departure_time=flight.departureTime.isoformat(),
-            arrival_time=flight.arrivalTime.isoformat(),
-        )
 
         return Itinerary(
-            segments=[segment],
-            layovers=[],
-            total_duration_minutes=duration_minutes,
-            total_price=flight.price,
+            segments=segments,
+            layovers=layovers,
+            total_duration_minutes=total_duration,
+            total_price=sum(
+                flight.price
+                for flight in flights
+            ),
         )
+
+    def search(
+        self,
+        origin,
+        destination,
+        travel_date,
+    ):
+
+        paths = self.find_paths(
+            origin,
+            destination,
+            travel_date,
+        )
+
+        return [
+            self.build_itinerary(path)
+            for path in paths
+        ]

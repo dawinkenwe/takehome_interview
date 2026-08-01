@@ -12,15 +12,15 @@ router = APIRouter()
 @router.get("/search", response_model=SearchResponse)
 def search_flights(
     request: Request,
-    origin: str = Query(..., min_length=3, max_length=3),
-    destination: str = Query(..., min_length=3, max_length=3),
-    date: date = Query(...),
+    origin: str,
+    destination: str,
+    date: date,
 ):
-    search_service = FlightSearchService(
+    service = FlightSearchService(
         request.app.state.flight_data
     )
 
-    itineraries = search_service.search_direct(
+    itineraries = service.search(
         origin.upper(),
         destination.upper(),
         date,
