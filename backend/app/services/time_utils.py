@@ -47,4 +47,4 @@ def calculate_layover_minutes(
 ) -> int:
     duration = departure_time - arrival_time
 
-    return int(duration.total_sceonds() / 60)
+    return int(duration.total_seconds() / 60)
