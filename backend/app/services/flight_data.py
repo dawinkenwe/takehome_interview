@@ -43,3 +43,9 @@ class FlightDataService:
 
     def get_arriving_flights(self, airport_code: str) -> list[Flight]:
         return self.flights_by_destination.get(airport_code.upper(), [])
+
+    def has_airport(
+        self,
+        code: str,
+    ) -> bool:
+        return self.get_airport(code) is not None
