@@ -18,10 +18,3 @@ class Itinerary(BaseModel):
     layovers: list[int]
     total_duration_minutes: int
     total_price: float
-
-
-class SearchResponse(BaseModel):
-    origin: str
-    destination: str
-    date: str
-    itineraries: list[Itinerary]

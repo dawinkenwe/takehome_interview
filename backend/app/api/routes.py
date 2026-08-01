@@ -2,7 +2,7 @@ from datetime import date
 
 from fastapi import APIRouter, Request, HTTPException
 
-from app.models.itinerary import SearchResponse
+from app.models.search import SearchResponse
 from app.services.flight_search import FlightSearchService
 
 
